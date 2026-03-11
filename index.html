@@ -52,7 +52,6 @@
             grid-template-rows: 1fr;
         }
 
-        /* Diapositivas */
         .slide {
             grid-area: 1 / 1 / 2 / 2;
             opacity: 0;
@@ -249,9 +248,9 @@
 
             .slide {
                 height: auto;
-                min-height: 100vh;
+                min-height: auto;
                 grid-area: auto;
-                padding: 20% 8% !important;
+                padding: 15% 8% !important;
                 margin: 0;
             }
 
@@ -306,44 +305,43 @@
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 768px) and (orientation: portrait) {
             .slide {
-                padding: 25% 6% !important;
+                padding: 12% 6% !important;
+                min-height: auto;
+                justify-content: flex-start;
+                padding-top: 8% !important;
             }
 
             h1 {
                 font-size: clamp(1.5rem, 4vw, 2rem);
-                margin-bottom: 1rem;
+                margin-bottom: 0.8rem;
             }
 
             h2 {
-                font-size: clamp(1.2rem, 3vw, 1.5rem);
+                font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+                margin-bottom: 1rem;
             }
 
             p {
                 font-size: clamp(0.9rem, 1.3vw, 1rem);
-                margin-bottom: 1rem;
+                margin-bottom: 0.8rem;
             }
 
             .divider {
                 width: 30px;
-                margin: 1.5rem auto;
+                margin: 1rem auto;
+            }
+
+            ul.zen-list li {
+                padding-left: 18px;
+                margin-bottom: 0.7rem;
+                font-size: 0.9rem;
             }
 
             .so-what {
                 padding: 0.8rem;
                 margin-top: 1rem;
-                border-left-width: 2px;
-            }
-
-            .so-what h3 {
-                font-size: 1rem;
-                gap: 8px;
-            }
-
-            .so-what svg {
-                width: 16px;
-                height: 16px;
             }
 
             .controls {
@@ -355,15 +353,90 @@
                 width: 5px;
                 height: 5px;
             }
+        }
+
+        @media (max-width: 480px) and (orientation: portrait) {
+            .slide {
+                padding: 10% 5% !important;
+                padding-top: 6% !important;
+            }
+
+            h1 {
+                font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+                margin-bottom: 0.6rem;
+            }
+
+            h2 {
+                font-size: clamp(1.1rem, 3vw, 1.4rem);
+                margin-bottom: 0.8rem;
+            }
+
+            p {
+                font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+                margin-bottom: 0.6rem;
+            }
+
+            .divider {
+                width: 25px;
+                margin: 0.8rem auto;
+            }
+
+            ul.zen-list li {
+                padding-left: 16px;
+                margin-bottom: 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .so-what {
+                padding: 0.6rem;
+                margin-top: 0.8rem;
+                border-left-width: 2px;
+            }
+
+            .so-what h3 {
+                font-size: 0.95rem;
+                gap: 6px;
+            }
+
+            .so-what svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .controls {
+                bottom: 12px;
+                gap: 6px;
+            }
+
+            .dot {
+                width: 4px;
+                height: 4px;
+            }
+        }
+
+        @media (orientation: landscape) and (max-width: 1024px) {
+            .slide {
+                padding: 5% 8% !important;
+                min-height: 100vh;
+            }
+
+            h1 {
+                font-size: clamp(1.8rem, 4vw, 2.5rem);
+                margin-bottom: 1rem;
+            }
+
+            h2 {
+                font-size: clamp(1.3rem, 3vw, 1.8rem);
+            }
+
+            p, ul, li {
+                font-size: clamp(0.85rem, 1.2vw, 1rem);
+                margin-bottom: 0.8rem;
+            }
 
             ul.zen-list li {
                 padding-left: 18px;
                 margin-bottom: 0.8rem;
-            }
-
-            ul.zen-list li::before {
-                font-size: 1.2rem;
-                top: -1px;
             }
         }
     </style>
