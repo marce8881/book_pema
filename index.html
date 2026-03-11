@@ -175,12 +175,6 @@
             z-index: 0;
         }
 
-        @media (orientation: portrait) {
-            .bg-enso {
-                display: none;
-            }
-        }
-
         /* Controles de Navegación */
         .controls {
             position: fixed;
@@ -241,199 +235,89 @@
             fill: var(--text-main);
         }
 
-        /* Responsividad */
-        @media (max-width: 768px) {
+        /* ── PORTRAIT: página continua (scroll) ── */
+        @media (orientation: portrait) {
             body {
-                overflow: auto;
+                overflow-y: auto;
+                align-items: flex-start;
             }
 
             .presentation {
+                display: block;
                 height: auto;
                 max-width: 100%;
             }
 
-            .slide {
-                height: auto;
-                min-height: auto;
-                grid-area: auto;
-                padding: 15% 8% !important;
-                margin: 0;
-            }
-
+            /* Todos los slides visibles y apilados */
+            .slide,
             .slide.active {
-                display: flex;
+                grid-area: auto !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                transition: none !important;
+                display: flex !important;
+                min-height: auto;
+                padding: 10% 7% !important;
+                justify-content: flex-start;
+                /* Separador visual entre secciones */
+                border-bottom: 1px solid rgba(210, 180, 140, 0.3);
             }
 
-            h1 {
-                font-size: clamp(1.8rem, 5vw, 2.5rem);
+            .slide:last-child {
+                border-bottom: none;
             }
 
-            h2 {
-                font-size: clamp(1.4rem, 3.5vw, 1.8rem);
-            }
-
-            p, ul, li {
-                font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-            }
-
-            .so-what {
-                padding: 1rem;
-                margin-top: 1.5rem;
-            }
-
-            .so-what h3 {
-                font-size: 1.1rem;
-            }
-
-            .so-what p {
-                font-size: 1rem;
-            }
-
-            .controls {
-                position: fixed;
-                bottom: 20px;
-                gap: 10px;
-            }
-
-            .dot {
-                width: 6px;
-                height: 6px;
-            }
-
+            /* Ocultar controles de navegación */
+            .controls,
             .nav-btn {
+                display: none !important;
+            }
+
+            /* Ocultar Ensō para que no estorbe */
+            .bg-enso {
                 display: none;
             }
 
-            ul.zen-list li {
-                padding-left: 20px;
-                margin-bottom: 1rem;
-                font-size: 0.95rem;
-            }
-        }
+            h1 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 0.8rem; }
+            h2 { font-size: clamp(1.2rem, 4vw, 1.6rem); margin-bottom: 0.8rem; }
+            p, li { font-size: clamp(0.9rem, 3.5vw, 1.05rem); margin-bottom: 0.8rem; }
 
-        @media (max-width: 768px) and (orientation: portrait) {
-            .slide {
-                padding: 12% 6% !important;
-                min-height: auto;
-                justify-content: flex-start;
-                padding-top: 8% !important;
+            .divider { margin: 1rem auto; width: 30px; }
+
+            .so-what {
+                padding: 0.9rem;
+                margin-top: 1rem;
             }
 
-            h1 {
-                font-size: clamp(1.5rem, 4vw, 2rem);
-                margin-bottom: 0.8rem;
-            }
-
-            h2 {
-                font-size: clamp(1.2rem, 3.5vw, 1.6rem);
-                margin-bottom: 1rem;
-            }
-
-            p {
-                font-size: clamp(0.9rem, 1.3vw, 1rem);
-                margin-bottom: 0.8rem;
-            }
-
-            .divider {
-                width: 30px;
-                margin: 1rem auto;
-            }
+            .so-what h3 { font-size: 1rem; }
+            .so-what p  { font-size: 0.95rem; }
 
             ul.zen-list li {
                 padding-left: 18px;
                 margin-bottom: 0.7rem;
-                font-size: 0.9rem;
-            }
-
-            .so-what {
-                padding: 0.8rem;
-                margin-top: 1rem;
-            }
-
-            .controls {
-                bottom: 15px;
-                gap: 8px;
-            }
-
-            .dot {
-                width: 5px;
-                height: 5px;
-            }
-        }
-
-        @media (max-width: 480px) and (orientation: portrait) {
-            .slide {
-                padding: 10% 5% !important;
-                padding-top: 6% !important;
-            }
-
-            h1 {
-                font-size: clamp(1.3rem, 3.5vw, 1.8rem);
-                margin-bottom: 0.6rem;
-            }
-
-            h2 {
-                font-size: clamp(1.1rem, 3vw, 1.4rem);
-                margin-bottom: 0.8rem;
-            }
-
-            p {
-                font-size: clamp(0.85rem, 1.2vw, 0.95rem);
-                margin-bottom: 0.6rem;
-            }
-
-            .divider {
-                width: 25px;
-                margin: 0.8rem auto;
-            }
-
-            ul.zen-list li {
-                padding-left: 16px;
-                margin-bottom: 0.6rem;
-                font-size: 0.85rem;
-            }
-
-            .so-what {
-                padding: 0.6rem;
-                margin-top: 0.8rem;
-                border-left-width: 2px;
-            }
-
-            .so-what h3 {
                 font-size: 0.95rem;
-                gap: 6px;
-            }
-
-            .so-what svg {
-                width: 14px;
-                height: 14px;
-            }
-
-            .controls {
-                bottom: 12px;
-                gap: 6px;
-            }
-
-            .dot {
-                width: 4px;
-                height: 4px;
             }
         }
 
+        @media (orientation: portrait) and (max-width: 480px) {
+            .slide { padding: 10% 5% !important; }
+            h1     { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+            h2     { font-size: clamp(1.1rem, 4vw, 1.4rem); }
+            p, li  { font-size: clamp(0.85rem, 3.5vw, 1rem); }
+        }
+
+        /* ── LANDSCAPE móvil/tablet: mantener diapositivas ── */
         @media (orientation: landscape) and (max-width: 1024px) {
+            body { overflow: hidden; }
+
             .slide {
                 padding: 5% 8% !important;
                 min-height: 100vh;
             }
 
-            h1 {
-                font-size: clamp(1.8rem, 4vw, 2.5rem);
-                margin-bottom: 1rem;
-            }
-
-            h2 {
-                font-size: clamp(1.3rem, 3vw, 1.8rem);
-            }
+            h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 1rem; }
+            h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 
             p, ul, li {
                 font-size: clamp(0.85rem, 1.2vw, 1rem);
