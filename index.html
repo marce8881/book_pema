@@ -32,20 +32,19 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             font-family: var(--font-body);
-            overflow: hidden; /* Evitar scroll, es una presentación */
-            height: 100vh;
-            width: 100vw;
+            overflow-x: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
             line-height: 1.6;
+            min-height: 100vh;
+            width: 100vw;
         }
 
         /* Contenedor Principal */
         .presentation {
             position: relative;
             width: 100%;
-            height: 100%;
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
@@ -67,6 +66,7 @@
             padding: 5% 10%;
             text-align: center;
             z-index: 1;
+            min-height: 100vh;
         }
 
         .slide.active {
@@ -238,9 +238,133 @@
 
         /* Responsividad */
         @media (max-width: 768px) {
-            .slide { padding: 10% 8%; }
-            .nav-btn { display: none; /* Ocultar flechas en móvil para usar swipe/puntos */ }
-            .so-what { padding: 1.5rem; }
+            body {
+                overflow: auto;
+            }
+
+            .presentation {
+                height: auto;
+                max-width: 100%;
+            }
+
+            .slide {
+                height: auto;
+                min-height: 100vh;
+                grid-area: auto;
+                padding: 20% 8% !important;
+                margin: 0;
+            }
+
+            .slide.active {
+                display: flex;
+            }
+
+            h1 {
+                font-size: clamp(1.8rem, 5vw, 2.5rem);
+            }
+
+            h2 {
+                font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            }
+
+            p, ul, li {
+                font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+            }
+
+            .so-what {
+                padding: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .so-what h3 {
+                font-size: 1.1rem;
+            }
+
+            .so-what p {
+                font-size: 1rem;
+            }
+
+            .controls {
+                position: fixed;
+                bottom: 20px;
+                gap: 10px;
+            }
+
+            .dot {
+                width: 6px;
+                height: 6px;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            ul.zen-list li {
+                padding-left: 20px;
+                margin-bottom: 1rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide {
+                padding: 25% 6% !important;
+            }
+
+            h1 {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+                margin-bottom: 1rem;
+            }
+
+            h2 {
+                font-size: clamp(1.2rem, 3vw, 1.5rem);
+            }
+
+            p {
+                font-size: clamp(0.9rem, 1.3vw, 1rem);
+                margin-bottom: 1rem;
+            }
+
+            .divider {
+                width: 30px;
+                margin: 1.5rem auto;
+            }
+
+            .so-what {
+                padding: 0.8rem;
+                margin-top: 1rem;
+                border-left-width: 2px;
+            }
+
+            .so-what h3 {
+                font-size: 1rem;
+                gap: 8px;
+            }
+
+            .so-what svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .controls {
+                bottom: 15px;
+                gap: 8px;
+            }
+
+            .dot {
+                width: 5px;
+                height: 5px;
+            }
+
+            ul.zen-list li {
+                padding-left: 18px;
+                margin-bottom: 0.8rem;
+            }
+
+            ul.zen-list li::before {
+                font-size: 1.2rem;
+                top: -1px;
+            }
         }
     </style>
 </head>
